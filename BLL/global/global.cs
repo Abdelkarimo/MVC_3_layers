@@ -1,0 +1,10 @@
+﻿global using BLL.Service.Abstraction;
+global using BLL.ModelVM.Response;
+global using BLL.ModelVM.Employee;
+global using DAL.Repo.Impelementation;
+global using BLL.ModelVM.Department;
+global using AutoMapper;
+global using DAL.Repo.Abstraction;
+global using BLL.AutoMapper;
+global using BLL.Service.Impelementation;
+global using Microsoft.Extensions.DependencyInjection;

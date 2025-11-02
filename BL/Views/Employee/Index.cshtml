@@ -1,0 +1,116 @@
+﻿@using BLL.ModelVM.Employee
+@using BLL.ModelVM.Response
+@model Response<List<GetEmployeeVm>>
+
+@{
+    var departments = ViewBag.departments as List<GetDepartmentVm>;
+
+}
+
+
+@using Microsoft.Extensions.Localization
+@using PL.language
+
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+
+@{
+    ViewData["Title"] = "Employees List";
+}
+
+<div class="container my-5">
+
+    @* ✅ Error Alert Section *@
+    @if (Model != null && Model.IsHaveErrorOrNo)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Error:</strong> @Model.errorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-primary mb-0">@SharedLocalizer["Employees"]</h2>
+            <a asp-action="Create" class="btn btn-primary shadow-sm px-4">
+                <i class="bi bi-plus-lg"></i> @SharedLocalizer["AddEmployee"]
+            </a>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">@SharedLocalizer["Profile"]</th>
+                            <th scope="col">@SharedLocalizer["Name"]</th>
+                            <th scope="col">@SharedLocalizer["Department"]</th>
+                            
+                            <th scope="col" style="width: 200px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.result != null && Model.result.Any())
+                        {
+                            int index = 0;
+                            foreach (var emp in Model.result)
+                            {
+                                index++;
+                                <tr class="text-center">
+                                    <td>@index</td>
+
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(emp.Img))
+                                        {
+                                            <img src="~/images/@emp.Img"
+                                                 alt="Employee Image"
+                                                 width="60" height="60"
+                                                 class="rounded-circle border shadow-sm" />
+                                        }
+                                        else
+                                        {
+                                            <div class="d-flex justify-content-center align-items-center bg-light rounded-circle"
+                                                 style="width: 60px; height: 60px;">
+                                                <i class="bi bi-person text-muted fs-4"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td class="fw-semibold">@emp.Name</td>
+                                    <td class="fw-semibold">
+                                        @(departments?.FirstOrDefault(d => d.Id == emp.DeptId)?.Name ?? "N/A")
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@emp.Id" class="btn btn-sm btn-outline-info">
+                                                <i class="bi bi-eye"></i> @SharedLocalizer["View"]
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-sm btn-outline-warning">
+                                                <i class="bi bi-pencil"></i> @SharedLocalizer["Edit"]
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i> @SharedLocalizer["Delete"]
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    No employees found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- ✅ Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">

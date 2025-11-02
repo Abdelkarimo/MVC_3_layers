@@ -1,0 +1,74 @@
+﻿@using BLL.ModelVM.Employee
+@using BLL.ModelVM.Response
+@model PL.vm.CreateEmployeeViewModel
+
+
+
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center rounded-top-4 py-3">
+                    <h3 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i>Create Employee</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">Full Name</label>
+                            <input asp-for="Name" class="form-control shadow-sm" placeholder="Enter employee name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Salary" class="form-label fw-semibold">Salary</label>
+                            <input asp-for="Salary" class="form-control shadow-sm" placeholder="Enter salary amount" />
+                            <span asp-validation-for="Salary" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Position" class="form-label fw-semibold">Position</label>
+                            <input asp-for="Position" class="form-control shadow-sm" placeholder="Enter Position" />
+                            <span asp-validation-for="Position" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CreatedBy" class="form-label fw-semibold">Created By</label>
+                            <input asp-for="CreatedBy" class="form-control shadow-sm" placeholder="Enter CreatedBy" />
+                            <span asp-validation-for="CreatedBy" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DeptId" class="form-label fw-semibold">Department</label>
+                            <select asp-for="DeptId" class="form-select shadow-sm"
+                                    asp-items="@(new SelectList(ViewBag.departments, "Id", "Name"))">
+                                <option value="">-- Select Department --</option>
+                            </select>
+                            <span asp-validation-for="DeptId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ImgFile" class="form-label fw-semibold">Profile Picture</label>
+                            <input asp-for="ImgFile" type="file" class="form-control shadow-sm" />
+                            <span asp-validation-for="ImgFile" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-check-circle-fill"></i> Create
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">

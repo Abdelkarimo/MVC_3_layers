@@ -1,24 +1,28 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations.Schema;
 
 
 namespace DAL.Entity
 {
-    public class Employee
+    public class Employee : IdentityUser
     {
         protected Employee() { }
-        public Employee(string name, string position, decimal salary,int deptId ,string? createOnUser = "kimo")
+        public Employee(string name, string position,int deptId ,string? createOnUser = "kimo")
         {
+           
             Name = name;
             Position = position;
-            Salary = salary;
             CreatedBy = createOnUser;
             this.DeptId = deptId;
         }
 
-        public int Id { get; private set; }
+        //public string id { get; private set; } = Guid.NewGuid().ToString();
         public string Name { get; private set; }
+        //public string? usrName { get; set; }
+        //public string? email { get; set; }
+        public string? Password { get; set; }
         public string Position { get; private set; }
-        public decimal Salary { get; private set; }
+        public decimal? Salary { get; private set; }
         public DateTime CreatedOn { get; private set; } = DateTime.UtcNow;
         public DateTime? DeletedOn { get; private set; }
         public DateTime? UpdatedOn { get; private set; }
@@ -30,7 +34,7 @@ namespace DAL.Entity
         [ForeignKey(nameof (Department))]
         public int ? DeptId { get; private set; }
         public Department? Department { get; private set; }
-        public bool Update(string name, decimal salary, string userModefied)
+        public bool Update(string name, decimal? salary, string userModefied) 
         {
             if (IsDeleted)
             {

@@ -2,10 +2,6 @@
 @using BLL.ModelVM.Response
 @model PL.vm.CreateEmployeeViewModel
 
-
-
-
-
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-6 col-md-8">
@@ -16,30 +12,57 @@
 
                 <div class="card-body p-4">
                     <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+                        <!-- ✅ Username -->
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label fw-semibold">Username</label>
+                            <input asp-for="UserName" class="form-control shadow-sm" placeholder="Enter username" />
+                            <span asp-validation-for="UserName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- ✅ Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                            <input asp-for="Email" type="email" class="form-control shadow-sm" placeholder="Enter email address" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- ✅ Password -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                            <input asp-for="Password" type="password" class="form-control shadow-sm" placeholder="Enter password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Full Name -->
                         <div class="mb-3">
                             <label asp-for="Name" class="form-label fw-semibold">Full Name</label>
                             <input asp-for="Name" class="form-control shadow-sm" placeholder="Enter employee name" />
                             <span asp-validation-for="Name" class="text-danger small"></span>
                         </div>
 
+                        <!-- Salary -->
                         <div class="mb-3">
                             <label asp-for="Salary" class="form-label fw-semibold">Salary</label>
                             <input asp-for="Salary" class="form-control shadow-sm" placeholder="Enter salary amount" />
                             <span asp-validation-for="Salary" class="text-danger small"></span>
                         </div>
 
+                        <!-- Position -->
                         <div class="mb-3">
                             <label asp-for="Position" class="form-label fw-semibold">Position</label>
                             <input asp-for="Position" class="form-control shadow-sm" placeholder="Enter Position" />
                             <span asp-validation-for="Position" class="text-danger small"></span>
                         </div>
 
+                        <!-- CreatedBy -->
                         <div class="mb-3">
                             <label asp-for="CreatedBy" class="form-label fw-semibold">Created By</label>
                             <input asp-for="CreatedBy" class="form-control shadow-sm" placeholder="Enter CreatedBy" />
                             <span asp-validation-for="CreatedBy" class="text-danger small"></span>
                         </div>
 
+                        <!-- Department -->
                         <div class="mb-3">
                             <label asp-for="DeptId" class="form-label fw-semibold">Department</label>
                             <select asp-for="DeptId" class="form-select shadow-sm"
@@ -49,12 +72,14 @@
                             <span asp-validation-for="DeptId" class="text-danger small"></span>
                         </div>
 
+                        <!-- Profile Image -->
                         <div class="mb-4">
                             <label asp-for="ImgFile" class="form-label fw-semibold">Profile Picture</label>
                             <input asp-for="ImgFile" type="file" class="form-control shadow-sm" />
                             <span asp-validation-for="ImgFile" class="text-danger small"></span>
                         </div>
 
+                        <!-- Buttons -->
                         <div class="d-flex justify-content-between">
                             <a asp-action="Index" class="btn btn-outline-secondary px-4">
                                 <i class="bi bi-arrow-left"></i> Back

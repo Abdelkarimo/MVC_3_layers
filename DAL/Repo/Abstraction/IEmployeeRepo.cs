@@ -1,7 +1,5 @@
 ﻿
 
-
-
 namespace DAL.Repo.Abstraction
 {
     public interface IEmployeeRepo
@@ -9,10 +7,10 @@ namespace DAL.Repo.Abstraction
         //cammand
         bool Add(Employee employee);
         bool Edit(Employee employee);
-        bool ToggleStatusRepo(int Id);
+        bool ToggleStatusRepo(string Id);
 
         //query
-        Employee GetById(int id);
+        Employee GetById(string id);
         List<Employee> GetAll(Expression<Func<Employee, bool>>? Filter = null );
 
     }

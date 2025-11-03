@@ -3,8 +3,11 @@ using BLL.Service.Abstraction;
 using BLL.Service.Impelementation;
 using DAL.Commom;
 using DAL.DataBase;
+using DAL.Entity;
 using DAL.Repo.Abstraction;
 using DAL.Repo.Impelementation;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
@@ -40,6 +43,31 @@ namespace BL
             builder.Services.AddBuissinesInDAL();
             builder.Services.AddBuissinesInBLL();
 
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                            .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme,
+                                options =>
+                                {
+                                    options.LoginPath = new PathString("/Account/Login");
+                                    options.AccessDeniedPath = new PathString("/Account/Login");
+                                });
+
+            builder.Services.AddIdentityCore<Employee>(options => options.SignIn.RequireConfirmedAccount = true)
+                            .AddEntityFrameworkStores<Context>()
+                            .AddTokenProvider<DataProtectorTokenProvider<Employee>>(TokenOptions.DefaultProvider);
+
+            builder.Services.AddIdentity<Employee, IdentityRole>(options =>
+            {
+                // Default Password settings.
+                options.Password.RequireDigit = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequiredLength = 6;
+                options.Password.RequiredUniqueChars = 0;
+            }).AddEntityFrameworkStores<Context>();
+
+
+
 
             var app = builder.Build();
 
@@ -61,6 +89,9 @@ namespace BL
             app.UseStaticFiles();
 
             app.UseRouting();
+
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 

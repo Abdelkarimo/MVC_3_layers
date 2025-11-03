@@ -1,6 +1,8 @@
-﻿namespace DAL.DataBase
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+
+namespace DAL.DataBase
 {
-    public class Context : DbContext
+    public class Context : IdentityDbContext<Employee>
     {
         public Context(DbContextOptions<Context> options) : base(options) 
         {

@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using PL.vm;
 
 namespace BL.Controllers
@@ -14,6 +15,8 @@ namespace BL.Controllers
             this.employeeService = employeeService;
             this.departmentService = departmentService;
         }
+
+        [Authorize]
         public IActionResult Index()
         {
             var DeptResponse = departmentService.GetActiveDepartment();
@@ -58,7 +61,11 @@ namespace BL.Controllers
                 Position = model.Position,
                 CreatedBy = model.CreatedBy,
                 DeptId = model.DeptId,
-                Img = imgName
+                Img = imgName,
+                UserName = model.UserName,
+                Email = model.Email,
+                Password = model.Password,
+                Id = Guid.NewGuid().ToString(),
             };
 
             employeeService.Create(employeeVm);

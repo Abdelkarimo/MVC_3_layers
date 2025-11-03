@@ -1,30 +1,32 @@
 ﻿
-using System.Data;
+using Microsoft.AspNetCore.Identity;
 
 namespace DAL.Repo.Impelementation
 {
     public class EmployeeRepo : IEmployeeRepo
     {
-        //private Context Db = new Context();
-
         private readonly Context Db;
+        private readonly UserManager<Employee> userManager;
 
-        public EmployeeRepo (Context context)
+        public EmployeeRepo(Context context, UserManager<Employee> userManager)
         {
             this.Db = context;
+            this.userManager = userManager;
         }
+
         public bool Add(Employee employee)
         {
+
             try
             {
-                var result = Db.Employees.Add(employee);
-                Db.SaveChanges();
-                if (result.Entity.Id > 0 )
-                    return true;
-                return false;
+                var result = userManager.CreateAsync(employee, employee.Password)
+                                        .GetAwaiter()
+                                        .GetResult();
+                return result.Succeeded;
             }
-            catch(Exception) 
+            catch (Exception)
             {
+                // Optionally log exception here
                 throw;
             }
         }
@@ -33,18 +35,21 @@ namespace DAL.Repo.Impelementation
         {
             try
             {
-                var oldEmployee = Db.Employees.Where(emp => emp.Id == newEmployee.Id).FirstOrDefault();
+                var oldEmployee = Db.Users.FirstOrDefault(emp => emp.Id == newEmployee.Id);
                 if (oldEmployee != null)
                 {
-                    var result = oldEmployee.Update(newEmployee.Name, newEmployee.Salary, "kimo");
-                    if (result)
-                    {
-                        Db.SaveChanges();
-                        return true;
-                    }
-                }
-                return false; 
+                    oldEmployee.UserName = newEmployee.UserName;
+                    oldEmployee.Email = newEmployee.Email;
+                    oldEmployee.PhoneNumber = newEmployee.PhoneNumber;
 
+                    var task = userManager.UpdateAsync(oldEmployee);
+                    task.Wait();
+                    var result = task.Result;
+
+                    if (result.Succeeded)
+                        return true;
+                }
+                return false;
             }
             catch (Exception)
             {
@@ -57,34 +62,9 @@ namespace DAL.Repo.Impelementation
             try
             {
                 if (Filter != null)
-                {
-                    var result = Db.Employees.Where(Filter).ToList();
-                    return result;
-                }
+                    return Db.Users.Where(Filter).ToList();
                 else
-                {
-                    var result = Db.Employees.ToList();
-                    return result;
-                }
-                    
-            }
-            catch (Exception) 
-            {
-                throw;
-            }
-        }
-
-        public Employee GetById(int id)
-        {
-            try
-            {
-                var employee = Db.Employees.FirstOrDefault(emp => emp.Id == id);
-                if (employee != null)
-                    return employee;
-                else
-                {
-                    throw new Exception("wrong employee id");
-                }
+                    return Db.Users.ToList();
             }
             catch (Exception)
             {
@@ -92,22 +72,40 @@ namespace DAL.Repo.Impelementation
             }
         }
 
-        public bool ToggleStatusRepo(int ID)
+        public Employee GetById(string id)
         {
             try
             {
-                var oldEmployee = Db.Employees.Where(emp => emp.Id == ID).FirstOrDefault();
+                var employee = Db.Users.FirstOrDefault(emp => emp.Id == id);
+                if (employee != null)
+                    return employee;
+                else
+                    throw new Exception("wrong employee id");
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        public bool ToggleStatusRepo(string ID)
+        {
+            try
+            {
+                var oldEmployee = Db.Users.FirstOrDefault(emp => emp.Id == ID);
                 if (oldEmployee != null)
                 {
-                    var result = oldEmployee.ToggleStatus("kimo");
-                    if (result)
-                    {
-                        Db.SaveChanges();
+                    // Example toggle: lock/unlock account
+                    oldEmployee.LockoutEnabled = !oldEmployee.LockoutEnabled;
+
+                    var task = userManager.UpdateAsync(oldEmployee);
+                    task.Wait();
+                    var result = task.Result;
+
+                    if (result.Succeeded)
                         return true;
-                    }
                 }
                 return false;
-
             }
             catch (Exception)
             {

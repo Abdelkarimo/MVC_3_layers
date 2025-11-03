@@ -1,8 +1,50 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home - HR Ninja 🥷";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-sm p-4 mb-4">
+                <div class="card-body text-center">
+                    <h1 class="display-4 mb-3">🥷 Welcome to HR Ninja!</h1>
+                    <p class="lead mb-4">
+                        This is a fun and modern HR management portal created as a <strong>tiered MVC project</strong>.
+                        It demonstrates <span class="badge bg-primary">DAL</span> + <span class="badge bg-success">BLL</span> + <span class="badge bg-warning text-dark">PL</span>
+                        using <strong>Repository & Service pattern</strong>, <strong>Microsoft Identity</strong>, and <strong>Authorization</strong>.
+                    </p>
+
+                    ```
+                    <div class="alert alert-info">
+                        📝 <strong>Features:</strong>
+                        <ul class="list-unstyled mt-2 mb-0">
+                            <li>👤 Employee management with roles and permissions</li>
+                            <li>🛡️ Secure authentication and authorization</li>
+                            <li>📂 Departmental organization and data access layers</li>
+                            <li>🖼️ Modern UI with Bootstrap 5 and emojis!</li>
+                        </ul>
+                    </div>
+
+                    <a asp-controller="Role" asp-action="Index" class="btn btn-primary btn-lg mt-3 me-2">💼 Manage Roles</a>
+                    <a asp-controller="Employee" asp-action="Index" class="btn btn-success btn-lg mt-3">👨‍💼 View Employees</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm p-4 text-center bg-light">
+                <h3 class="mb-3">Fun Tip 🎉</h3>
+                <p>
+                    HR Ninja isn’t just functional — it’s designed to make managing employees 🥷 fun,
+                    colorful, and easy to navigate. Enjoy your journey through the code and the dashboard!
+                    Explore the roles, employees, and see your ninja skills in action.
+                </p>
+            </div>
+        </div>
+    </div>
+    ```
+
 </div>
+
+@section Scripts {
+    <script>
+                           console.log("🥷 Welcome to HR Ninja! Enjoy managing your employees!"); </script>
+}

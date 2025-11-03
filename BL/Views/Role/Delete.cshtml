@@ -1,0 +1,32 @@
+﻿@model BLL.ModelVM.Role.RoleWithCountVm
+
+@{
+    ViewData["Title"] = "Delete Role";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Delete Role</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>Warning!</strong> You are about to delete the role: <strong>@Model.Name</strong>
+                        @if (Model.UserCount > 0)
+                        {
+                            <p class="mt-2 text-danger">This role has @Model.UserCount user(s) assigned. Deleting may affect users.</p>
+                        }
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger w-100">Delete Role</button>
+                        <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

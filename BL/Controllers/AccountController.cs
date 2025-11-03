@@ -1,6 +1,7 @@
 ﻿using BLL.ModelVM.Account;
 using DAL.Entity;
 using Microsoft.AspNetCore.Identity;
+using System.Data;
 
 
 namespace PL.Controllers
@@ -38,9 +39,16 @@ namespace PL.Controllers
             };
 
             var result = await userManger.CreateAsync(user, model.Password);
-
+            
             if (result.Succeeded)
             {
+                var IsHaveRole = await userManger.IsInRoleAsync(user, "Admin");
+                if (!IsHaveRole)
+                {
+                    var resultrole = await userManger.AddToRoleAsync(user, "User");
+  
+
+                }
                 return RedirectToAction("Login");
             }
             else
@@ -51,6 +59,13 @@ namespace PL.Controllers
                 }
             }
             return View();
+        }
+
+        public async Task<IActionResult> LogOff()
+        {
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Login");
+
         }
 
 

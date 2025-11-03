@@ -51,20 +51,21 @@ namespace BL
                                     options.AccessDeniedPath = new PathString("/Account/Login");
                                 });
 
-            builder.Services.AddIdentityCore<Employee>(options => options.SignIn.RequireConfirmedAccount = true)
-                            .AddEntityFrameworkStores<Context>()
-                            .AddTokenProvider<DataProtectorTokenProvider<Employee>>(TokenOptions.DefaultProvider);
-
             builder.Services.AddIdentity<Employee, IdentityRole>(options =>
             {
-                // Default Password settings.
+                options.SignIn.RequireConfirmedAccount = true;
+
+                // Password settings
                 options.Password.RequireDigit = false;
                 options.Password.RequireLowercase = false;
                 options.Password.RequireNonAlphanumeric = false;
                 options.Password.RequireUppercase = false;
                 options.Password.RequiredLength = 6;
                 options.Password.RequiredUniqueChars = 0;
-            }).AddEntityFrameworkStores<Context>();
+
+            })
+             .AddEntityFrameworkStores<Context>()
+             .AddDefaultTokenProviders(); // replaces AddTokenProvider line
 
 
 
